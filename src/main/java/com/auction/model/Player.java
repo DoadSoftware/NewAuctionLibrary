@@ -110,6 +110,36 @@ public class Player
   
   @Column(name = "RelligationCategory")
   private String relligationCategory;
+  
+  @Column(name = "Iconinc")
+  private String iconinc;
+
+  @Column(name = "LastYearCategory")
+  private String lastYearCategory;
+
+  @Column(name = "SetNo")
+  private Integer setNo;
+
+  @Column(name = "CurrentYearSet")
+  private String currentYearSet;
+
+  @Column(name = "StateAssociation")
+  private String stateAssociation;
+
+  @Column(name = "TestCaps")
+  private String testCaps;
+
+  @Column(name = "ODICaps")
+  private String odiCaps;
+
+  @Column(name = "T20Caps")
+  private String t20Caps;
+
+  @Column(name = "IPL")
+  private String ipl;
+
+  @Column(name = "Cap_Uncap")
+  private String capUncap;
 
 @Transient
   private int teamId;
@@ -149,29 +179,62 @@ public Player(int playerId, String full_name, int teamId, int soldForPoints, Str
 	this.soldOrUnsold = soldOrUnsold;
 }
 
-public Player(int playerId, String playerNumber, String full_name, String ticker_name, String category,String nationality, String photoName, int teamId, int soldForPoints, 
-		String soldOrUnsold, String draft,String baseprice, String pair, String gender, String playersId, String draftType, String categoryType, String members, String development) {
+public Player(int playerId, String playerNumber, String full_name, String firstname, String surname, String ticker_name, String iconic, String dob, String player_position, String rank, 
+		String pair, Integer u19, String role, String age, String height, String weight, String category, String nationality, String basePrice, String photoName,
+		String batsmanStyle, String bowlerStyle, String gender, Integer lastYearTeam, Integer lastYearPrice, Integer overseasPlayer, String members, String development, 
+		int playerApiID, String inDraft, String relligationCategory, String iconinc, String lastYearCategory, Integer setNo, String currentYearSet, String stateAssociation,
+		String testCaps, String odiCaps, String t20Caps, String ipl, String capUncap,String draft, int teamId, int soldForPoints, String soldOrUnsold, String playersId, String draftType, String categoryType,
+		Team team) {
 	super();
 	this.playerId = playerId;
-	this.playersId = playersId;
 	this.playerNumber = playerNumber;
 	this.full_name = full_name;
+	this.firstname = firstname;
+	this.surname = surname;
 	this.ticker_name = ticker_name;
+	this.iconic = iconic;
+	this.dob = dob;
+	this.player_position = player_position;
+	this.rank = rank;
+	this.pair = pair;
+	this.u19 = u19;
+	this.role = role;
+	this.age = age;
+	this.height = height;
+	this.weight = weight;
 	this.category = category;
 	this.nationality = nationality;
+	this.basePrice = basePrice;
 	this.photoName = photoName;
+	this.batsmanStyle = batsmanStyle;
+	this.bowlerStyle = bowlerStyle;
+	this.gender = gender;
+	this.lastYearTeam = lastYearTeam;
+	this.lastYearPrice = lastYearPrice;
+	this.overseasPlayer = overseasPlayer;
+	this.members = members;
+	this.development = development;
+	this.playerApiID = playerApiID;
+	this.inDraft = inDraft;
+	this.relligationCategory = relligationCategory;
+	this.iconinc = iconinc;
+	this.lastYearCategory = lastYearCategory;
+	this.setNo = setNo;
+	this.currentYearSet = currentYearSet;
+	this.stateAssociation = stateAssociation;
+	this.testCaps = testCaps;
+	this.odiCaps = odiCaps;
+	this.t20Caps = t20Caps;
+	this.ipl = ipl;
+	this.capUncap = capUncap;
+	this.draft = draft;
 	this.teamId = teamId;
 	this.soldForPoints = soldForPoints;
 	this.soldOrUnsold = soldOrUnsold;
-	this.draft = draft;
-	this.basePrice = baseprice;
-	this.pair = pair;
-	this.gender = gender;
+	this.playersId = playersId;
 	this.draftType = draftType;
 	this.categoryType = categoryType;
-	this.members = members;
-	this.development = development;
-	
+	this.team = team;
 }
 
 public String getPlayersId() {
@@ -324,6 +387,86 @@ public String getPhotoName() {
 
 public void setPhotoName(String photoName) {
 	this.photoName = photoName;
+}
+
+public String getIconinc() {
+	return iconinc;
+}
+
+public void setIconinc(String iconinc) {
+	this.iconinc = iconinc;
+}
+
+public String getLastYearCategory() {
+	return lastYearCategory;
+}
+
+public void setLastYearCategory(String lastYearCategory) {
+	this.lastYearCategory = lastYearCategory;
+}
+
+public Integer getSetNo() {
+	return setNo;
+}
+
+public void setSetNo(Integer setNo) {
+	this.setNo = setNo;
+}
+
+public String getCurrentYearSet() {
+	return currentYearSet;
+}
+
+public void setCurrentYearSet(String currentYearSet) {
+	this.currentYearSet = currentYearSet;
+}
+
+public String getStateAssociation() {
+	return stateAssociation;
+}
+
+public void setStateAssociation(String stateAssociation) {
+	this.stateAssociation = stateAssociation;
+}
+
+public String getTestCaps() {
+	return testCaps;
+}
+
+public void setTestCaps(String testCaps) {
+	this.testCaps = testCaps;
+}
+
+public String getOdiCaps() {
+	return odiCaps;
+}
+
+public void setOdiCaps(String odiCaps) {
+	this.odiCaps = odiCaps;
+}
+
+public String getT20Caps() {
+	return t20Caps;
+}
+
+public void setT20Caps(String t20Caps) {
+	this.t20Caps = t20Caps;
+}
+
+public String getIpl() {
+	return ipl;
+}
+
+public void setIpl(String ipl) {
+	this.ipl = ipl;
+}
+
+public String getCapUncap() {
+	return capUncap;
+}
+
+public void setCapUncap(String capUncap) {
+	this.capUncap = capUncap;
 }
 
 public int getTeamId() {

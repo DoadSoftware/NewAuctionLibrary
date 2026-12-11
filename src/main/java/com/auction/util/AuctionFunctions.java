@@ -45,6 +45,8 @@ public class AuctionFunctions {
 		auction.setTeam(tm);
 		if(null == auction.getPlayersList()) {
 			auction.setPlayersList(plyr);
+		}else {
+			auction.setPlayersList(plyr);
 		}
 		return auction;
 	}

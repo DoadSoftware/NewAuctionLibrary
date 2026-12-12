@@ -36,6 +36,21 @@ public class Squad
   
   @Column(name = "ROLE")
   private String role;
+  
+  @Column(name = "Trade")
+  private Integer trade;
+
+  @Column(name = "OverseasPlayer")
+  private Integer overseasPlayer;
+
+  @Column(name = "Price")
+  private String price;
+
+  @Column(name = "Cap_Uncap")
+  private String capUncap;
+
+  @Column(name = "Nationality")
+  private String nationality;
 
 public Squad() {
 	super();
@@ -114,11 +129,60 @@ public void setRole(String role) {
 	this.role = role;
 }
 
+public Integer getTrade() {
+	return trade;
+}
+
+public void setTrade(Integer trade) {
+	this.trade = trade;
+}
+
+public Integer getOverseasPlayer() {
+	return overseasPlayer;
+}
+
+public void setOverseasPlayer(Integer overseasPlayer) {
+	this.overseasPlayer = overseasPlayer;
+}
+
+public String getPrice() {
+	return price;
+}
+
+public void setPrice(String price) {
+	this.price = price;
+}
+
+public String getCapUncap() {
+	return capUncap;
+}
+
+public void setCapUncap(String capUncap) {
+	this.capUncap = capUncap;
+}
+
+public String getNationality() {
+	return nationality;
+}
+
+public void setNationality(String nationality) {
+	this.nationality = nationality;
+}
+
+public String getName() {
+	return ((firstname == null ? "" : firstname) + " " + (surname == null ? "" : surname)).trim();
+}
+
+public boolean isOverseas() {
+	return overseasPlayer != null && overseasPlayer != 0;
+}
+
 @Override
 public String toString() {
-	return "Squad [squadId=" + squadId + ", firstname=" + firstname + ", surname=" + surname + ", age=" + age
-			+ ", bowlingStyle=" + bowlingStyle + ", battingStyle=" + battingStyle + ", teamId=" + teamId + ", role="
-			+ role + "]";
+	return "Squad [squadId=" + squadId + ", player_id=" + player_id + ", firstname=" + firstname + ", surname="
+			+ surname + ", age=" + age + ", bowlingStyle=" + bowlingStyle + ", battingStyle=" + battingStyle
+			+ ", teamId=" + teamId + ", role=" + role + ", trade=" + trade + ", overseasPlayer=" + overseasPlayer
+			+ ", price=" + price + ", capUncap=" + capUncap + ", nationality=" + nationality + "]";
 }
  
 }

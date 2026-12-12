@@ -78,6 +78,7 @@ public List<VariousText> getVariousText(){
 }
 
 @Override
+@Transactional(readOnly = true)
 public List<Squad> getSquads() {
 	return auctionDao.getSquads();
 }

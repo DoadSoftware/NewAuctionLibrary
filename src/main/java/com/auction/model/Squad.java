@@ -51,6 +51,9 @@ public class Squad
 
   @Column(name = "Nationality")
   private String nationality;
+  
+  @Column(name = "PhotoName")
+  private String photoName;
 
 public Squad() {
 	super();
@@ -177,12 +180,21 @@ public boolean isOverseas() {
 	return overseasPlayer != null && overseasPlayer != 0;
 }
 
+public String getPhotoName() {
+	return photoName;
+}
+
+public void setPhotoName(String photoName) {
+	this.photoName = photoName;
+}
+
 @Override
 public String toString() {
 	return "Squad [squadId=" + squadId + ", player_id=" + player_id + ", firstname=" + firstname + ", surname="
 			+ surname + ", age=" + age + ", bowlingStyle=" + bowlingStyle + ", battingStyle=" + battingStyle
 			+ ", teamId=" + teamId + ", role=" + role + ", trade=" + trade + ", overseasPlayer=" + overseasPlayer
-			+ ", price=" + price + ", capUncap=" + capUncap + ", nationality=" + nationality + "]";
+			+ ", price=" + price + ", capUncap=" + capUncap + ", nationality=" + nationality + ", photoName="
+			+ photoName + "]";
 }
  
 }

@@ -10,7 +10,7 @@ import jakarta.persistence.Column;
 public class Team {
 
   @Id
-  @Column(name = "TEAMID")
+  @Column(name = "TeamId")
   private int teamId;
 	
   @Column(name = "TeamName1")
@@ -33,6 +33,9 @@ public class Team {
   
   @Column(name = "TeamBadge")
   private String teamBadge;
+  
+  @Column(name = "ClientID")
+  private String clientID;
   
   @Column(name = "TeamApiId")
   private int teamApiId;
@@ -118,6 +121,14 @@ public int getTeamPickOrder() {
 
 public void setTeamPickOrder(int teamPickOrder) {
 	this.teamPickOrder = teamPickOrder;
+}
+
+public String getClientID() {
+	return clientID;
+}
+
+public void setClientID(String clientID) {
+	this.clientID = clientID;
 }
 
 @Override

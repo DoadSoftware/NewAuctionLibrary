@@ -10,10 +10,13 @@ import org.apache.commons.lang3.builder.DiffResult;
 import org.apache.commons.lang3.builder.Diffable;
 import org.apache.commons.lang3.builder.ToStringStyle;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Column;
 
 @SuppressWarnings("unused")
 @Entity
+@JsonIgnoreProperties(ignoreUnknown = true)
 @Table(name = "NameSupers")
 public class NameSuper
 {

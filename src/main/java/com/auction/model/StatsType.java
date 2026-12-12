@@ -3,9 +3,13 @@ package com.auction.model;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Column;
 
 @Entity
+@JsonIgnoreProperties(ignoreUnknown = true)
 @Table(name = "StatsType")
 public class StatsType {
 

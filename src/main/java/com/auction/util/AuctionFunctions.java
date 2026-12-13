@@ -1053,8 +1053,31 @@ public class AuctionFunctions {
 	    if (Double.isNaN(amount) || Double.isInfinite(amount)) {
 	        return "-";
 	    }
-	    BigDecimal croreValue = new BigDecimal(Double.toString(amount)).divide(new BigDecimal("10000000")).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros();
-	    return croreValue.toPlainString() + " Cr";
+
+	    BigDecimal value = new BigDecimal(Double.toString(amount));
+	    BigDecimal absValue = value.abs();
+
+	    BigDecimal crore = new BigDecimal("10000000");
+	    BigDecimal lakh = new BigDecimal("100000");
+
+	    BigDecimal divided;
+	    String suffix;
+
+	    if (absValue.compareTo(crore) >= 0) {
+	        divided = value.divide(crore, 2, RoundingMode.HALF_UP);
+	        suffix = " Cr";
+	    } else if (absValue.compareTo(lakh) >= 0) {
+	        divided = value.divide(lakh, 2, RoundingMode.HALF_UP);
+	        suffix = " L";
+	    } else {
+	        divided = value.setScale(2, RoundingMode.HALF_UP);
+	        suffix = "";
+	    }
+
+	    if (divided.stripTrailingZeros().scale() <= 0) {
+	        return divided.setScale(0, RoundingMode.HALF_UP).toPlainString() + suffix;
+	    }
+	    return divided.setScale(2, RoundingMode.HALF_UP).toPlainString() + suffix;
 	}
 	
 }

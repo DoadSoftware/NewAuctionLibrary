@@ -1051,10 +1051,10 @@ public class AuctionFunctions {
 	
 	public static String formatAmountInCrore(double amount) {
 	    if (Double.isNaN(amount) || Double.isInfinite(amount)) {
-	        return "\u20B90Cr";
+	        return "-";
 	    }
 	    BigDecimal croreValue = new BigDecimal(Double.toString(amount)).divide(new BigDecimal("10000000")).setScale(2, RoundingMode.HALF_UP).stripTrailingZeros();
-	    return "\u20B9" + croreValue.toPlainString() + "Cr";
+	    return croreValue.toPlainString() + " Cr";
 	}
 	
 }

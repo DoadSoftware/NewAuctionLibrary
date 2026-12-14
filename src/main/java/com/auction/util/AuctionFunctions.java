@@ -1074,9 +1074,9 @@ public class AuctionFunctions {
 	        suffix = "";
 	    }
 
-	    if (divided.stripTrailingZeros().scale() <= 0) {
-	        return divided.setScale(0, RoundingMode.HALF_UP).toPlainString() + suffix;
-	    }
+//	    if (divided.stripTrailingZeros().scale() <= 0) {
+//	        return divided.setScale(0, RoundingMode.HALF_UP).toPlainString() + suffix;
+//	    }
 	    return divided.setScale(2, RoundingMode.HALF_UP).toPlainString() + suffix;
 	}
 	

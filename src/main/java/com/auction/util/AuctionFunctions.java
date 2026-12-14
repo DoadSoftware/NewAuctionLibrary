@@ -959,6 +959,96 @@ public class AuctionFunctions {
 		return player;		
 	}
 	
+	public static String getbattingstyle (String battingType,String FullNShort,boolean justHand,boolean men_women) {
+		
+		String HandWord="",Text="";
+		
+		if(justHand == true) {
+			HandWord = "Hand";
+		}else {
+			HandWord = "Handed";
+		}
+		
+		if(FullNShort == "FULL") {
+			if(men_women == true) {
+				if(battingType.charAt(0) == 'L') {
+					Text = "Left-" + HandWord + " Batter";
+				}else {
+					Text = "Right-" + HandWord + " Batter";
+				}
+			}else {
+				if(battingType.charAt(0) == 'L') {
+					Text = "Left-" + HandWord + " Batter";
+				}else {
+					Text = "Right-" + HandWord + " Batter";
+				}
+			}
+		}else {
+			if(battingType.charAt(0) == 'L') {
+				Text = "Left-" + HandWord + " Bat";
+			}else {
+				Text = "Right-" + HandWord + " Bat";
+			}
+		}
+
+		return Text;
+	}
+	
+	public static String getbowlingstyle(String bowlingType) throws InterruptedException {
+		
+		String text="";
+		
+		if(bowlingType.charAt(0) == 'L') {
+			text = "Left-Arm" ;
+		}else {
+			text = "Right-Arm" ;
+		}
+		
+		if(bowlingType == "WSL") {
+			text = "Left-Arm Wrist Spin";
+		}else if(bowlingType == "WSR"){
+			text = "Right-Arm Wrist Spin";
+		}
+		
+		switch (bowlingType.substring(1).trim()) {
+		case "":
+			text = text + " Bowler";
+			break;
+		case "F":
+			text = text + " Fast";
+			break;
+		case "FM":
+			text = text + " Fast-Medium";
+			break;
+		case "MF":
+			text = text + " Medium-Fast";
+			break;
+		case "M":
+			text = text + " Medium";
+			break;
+		case "SM":
+			text = text + " Slow-Medium";
+			break;
+		case "OB":
+			text = text + " Off-Break";
+			break;
+		case "LB": case "LG":
+			text = text + " Leg-Break";
+			break;
+		case "CH":
+			text = text + " Chinaman";
+			break;
+		case "SO":
+			text = text + " Orthodox";
+			break;
+		case "SL":
+			text = "Slow Left-Arm";
+			break;
+		
+		}
+		return text;
+	}
+	
 	public static List<Player> PlayerCountCategoryWise(List<Team>tm,List<Player>ply, List<Player> PlayerDb) {
 
 		for(Player dbPlayer : PlayerDb) {
@@ -1050,34 +1140,37 @@ public class AuctionFunctions {
 	}
 	
 	public static String formatAmountInCrore(double amount) {
-	    if (Double.isNaN(amount) || Double.isInfinite(amount)) {
-	        return "-";
-	    }
+		if (Double.isNaN(amount) || Double.isInfinite(amount)) {
+			return "-";
+		}
 
-	    BigDecimal value = new BigDecimal(Double.toString(amount));
-	    BigDecimal absValue = value.abs();
+		BigDecimal value = new BigDecimal(Double.toString(amount));
+		BigDecimal absValue = value.abs();
 
-	    BigDecimal crore = new BigDecimal("10000000");
-	    BigDecimal lakh = new BigDecimal("100000");
+		BigDecimal crore = new BigDecimal("10000000");
+		BigDecimal lakh = new BigDecimal("100000");
 
-	    BigDecimal divided;
-	    String suffix;
+		// Crore: always 2 decimals (1.00 Cr, 2.40 Cr)
+		if (absValue.compareTo(crore) >= 0) {
+			return value.divide(crore, 2, RoundingMode.HALF_UP).toPlainString() + " Cr";
+		}
 
-	    if (absValue.compareTo(crore) >= 0) {
-	        divided = value.divide(crore, 2, RoundingMode.HALF_UP);
-	        suffix = " Cr";
-	    } else if (absValue.compareTo(lakh) >= 0) {
-	        divided = value.divide(lakh, 2, RoundingMode.HALF_UP);
-	        suffix = " L";
-	    } else {
-	        divided = value.setScale(2, RoundingMode.HALF_UP);
-	        suffix = "";
-	    }
+		BigDecimal divided;
+		String suffix;
 
-//	    if (divided.stripTrailingZeros().scale() <= 0) {
-//	        return divided.setScale(0, RoundingMode.HALF_UP).toPlainString() + suffix;
-//	    }
-	    return divided.setScale(2, RoundingMode.HALF_UP).toPlainString() + suffix;
+		if (absValue.compareTo(lakh) >= 0) {
+			divided = value.divide(lakh, 2, RoundingMode.HALF_UP);
+			suffix = " L";
+		} else {
+			divided = value.setScale(2, RoundingMode.HALF_UP);
+			suffix = "";
+		}
+
+		// Lakh and below: drop .00 (75 L)
+		if (divided.stripTrailingZeros().scale() <= 0) {
+			return divided.setScale(0, RoundingMode.HALF_UP).toPlainString() + suffix;
+		}
+		return divided.toPlainString() + suffix;
 	}
 	
 }

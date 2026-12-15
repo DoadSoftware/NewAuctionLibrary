@@ -36,6 +36,9 @@ public class Player
   @Column(name = "TickerName")
   private String ticker_name;
   
+  @Column(name = "AbbrvName")
+  private String abbrv_Name;
+  
   @Column(name = "Iconic")
   private String iconic;
   
@@ -179,7 +182,7 @@ public Player(int playerId, String full_name, int teamId, int soldForPoints, Str
 	this.soldOrUnsold = soldOrUnsold;
 }
 
-public Player(int playerId, String playerNumber, String full_name, String firstname, String surname, String ticker_name, String iconic, String dob, String player_position, String rank, 
+public Player(int playerId, String playerNumber, String full_name, String firstname, String surname, String ticker_name, String abbrv_Name, String iconic, String dob, String player_position, String rank, 
 		String pair, Integer u19, String role, String age, String height, String weight, String category, String nationality, String basePrice, String photoName,
 		String batsmanStyle, String bowlerStyle, String gender, Integer lastYearTeam, Integer lastYearPrice, Integer overseasPlayer, String members, String development, 
 		int playerApiID, String inDraft, String relligationCategory, String iconinc, String lastYearCategory, Integer setNo, String currentYearSet, String stateAssociation,
@@ -192,6 +195,7 @@ public Player(int playerId, String playerNumber, String full_name, String firstn
 	this.firstname = firstname;
 	this.surname = surname;
 	this.ticker_name = ticker_name;
+	this.abbrv_Name = abbrv_Name;
 	this.iconic = iconic;
 	this.dob = dob;
 	this.player_position = player_position;
@@ -319,6 +323,14 @@ public void setOverseasPlayer(Integer overseasPlayer) {
 
 public String getTicker_name() {
 	return ticker_name;
+}
+
+public String getAbbrv_Name() {
+	return abbrv_Name;
+}
+
+public void setAbbrv_Name(String abbrv_Name) {
+	this.abbrv_Name = abbrv_Name;
 }
 
 public void setTicker_name(String ticker_name) {

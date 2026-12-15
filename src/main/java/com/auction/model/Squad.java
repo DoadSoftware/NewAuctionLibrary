@@ -26,6 +26,9 @@ public class Squad
   @Column(name = "SURNAME")
   private String surname;
   
+  @Column(name = "AbbrvName")
+  private String abbrv_Name;
+  
   @Column(name = "Age")
   private Integer age;
   
@@ -94,6 +97,14 @@ public String getSurname() {
 
 public void setSurname(String surname) {
 	this.surname = surname;
+}
+
+public String getAbbrv_Name() {
+	return abbrv_Name;
+}
+
+public void setAbbrv_Name(String abbrv_Name) {
+	this.abbrv_Name = abbrv_Name;
 }
 
 public Integer getAge() {
